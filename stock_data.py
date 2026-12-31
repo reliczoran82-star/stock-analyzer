@@ -23,3 +23,30 @@ def display_stock_info(info):
     print(f"EPS: {info.get('trailingEps', 'N/A')}")
 
     print("=======================================")
+
+
+def get_all_financial_statements(ticker):
+
+    stock = yf.Ticker(ticker)
+
+    statements = {
+
+        "annual": {
+            "income": stock.income_stmt,
+            "balance": stock.balance_sheet,
+            "cashflow": stock.cashflow
+        },
+
+        "quarterly": {
+            "income": stock.quarterly_income_stmt,
+            "balance": stock.quarterly_balance_sheet,
+            "cashflow": stock.quarterly_cashflow
+        },
+
+        "ttm": {
+            "income": stock.ttm_income_stmt,
+            "cashflow": stock.ttm_cashflow
+        }
+    }
+
+    return statements
